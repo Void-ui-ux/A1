@@ -1,177 +1,193 @@
-<!DOCTYPE html><html lang="en">
+<!DOCTYPE html>
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>🙂</title><link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500&family=Poppins:wght@300;400&display=swap" rel="stylesheet"><style>
+<title>For Enatye 😌</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+<style>
 * {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
 }
 
 body {
   height: 100vh;
   overflow: hidden;
-  background: linear-gradient(135deg, #0f172a, #1e293b);
-  color: #e2e8f0;
-  font-family: 'Poppins', sans-serif;
+  background: linear-gradient(135deg, #020617, #0f172a, #1e293b);
+  color: white;
 }
 
-/* loading */
+/* Loading screen */
 #loading {
   position: fixed;
   width: 100%;
   height: 100%;
-  background: #020617;
+  background: black;
   display: flex;
   justify-content: center;
   align-items: center;
-  font-size: 16px;
-  letter-spacing: 1px;
-  opacity: 0.7;
-  animation: fadeOut 1.5s ease 2s forwards;
+  font-size: 20px;
+  z-index: 999;
+  animation: fadeOut 2s ease 3s forwards;
 }
 
 @keyframes fadeOut {
-  to {opacity: 0; visibility: hidden;}
+  to { opacity: 0; visibility: hidden; }
 }
 
-/* container */
+/* Main container */
 .container {
   height: 100%;
   display: flex;
   justify-content: center;
   align-items: center;
   text-align: center;
-  padding: 25px;
+  padding: 20px;
 }
 
 h1 {
-  font-family: 'Playfair Display', serif;
-  font-size: 26px;
-  line-height: 1.4;
-  min-height: 70px;
+  font-size: 24px;
+  margin-bottom: 40px;
+  min-height: 60px;
+  line-height: 1.5;
 }
 
-/* buttons */
+/* Buttons */
 .btn {
   position: absolute;
-  padding: 10px 22px;
-  border-radius: 25px;
+  padding: 12px 25px;
   border: none;
-  font-size: 15px;
+  border-radius: 30px;
+  font-size: 16px;
   cursor: pointer;
-  transition: 0.25s ease;
+  transition: 0.3s;
 }
 
 #yes {
-  background: #334155;
-  color: white;
+  background: #22c55e;
   left: 35%;
   top: 65%;
+  box-shadow: 0 0 15px rgba(34, 197, 94, 0.6);
 }
 
 #yes:hover {
-  transform: scale(1.08);
-  background: #475569;
+  transform: scale(1.1);
 }
 
 #no {
-  background: transparent;
-  border: 1px solid #475569;
-  color: #94a3b8;
+  background: #ef4444;
   left: 55%;
   top: 65%;
+  box-shadow: 0 0 15px rgba(239, 68, 68, 0.6);
 }
 
-/* final */
+/* Final message */
 .final {
-  font-family: 'Playfair Display', serif;
-  font-size: 28px;
-  line-height: 1.5;
-  opacity: 0;
-  animation: fadeIn 1s ease forwards;
+  position: fixed;
+  inset: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 26px;
+  text-align: center;
+  padding: 20px;
+  line-height: 1.8;
+  animation: fadeIn 1s ease;
 }
 
 @keyframes fadeIn {
-  to {opacity: 1;}
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
 }
 
-/* hearts */
+/* Hearts */
 .heart {
   position: absolute;
-  font-size: 10px;
-  color: rgba(255,255,255,0.15);
+  color: #ff4d6d;
   animation: floatUp linear infinite;
+  font-size: 14px;
+  pointer-events: none;
 }
 
 @keyframes floatUp {
-  from {
-    transform: translateY(100vh);
-    opacity: 1;
-  }
-  to {
-    transform: translateY(-10vh);
-    opacity: 0;
-  }
+  from { transform: translateY(100vh); opacity: 1; }
+  to   { transform: translateY(-10vh);  opacity: 0; }
 }
-</style></head><body><div id="loading">loading...</div><div class="container">
+</style>
+</head>
+<body>
+
+<div id="loading">Loading something special for you…</div>
+
+<div class="container">
   <h1 id="text"></h1>
-</div><button id="yes" class="btn">yes</button>
-<button id="no" class="btn">no</button>
+</div>
+
+<button id="yes" class="btn">Yes 😌</button>
+<button id="no" class="btn">No 🙄</button>
 
 <script>
-// text
-const message = "be honest… am I the only one noticing this?";
-let i = 0;
+  // Typewriter — starts after loading screen fully fades (3s delay + 2s fade = 5s)
+  const message = "Enatye… be honest, are you always this distracting?";
+  let i = 0;
 
-function typeWriter() {
-  if (i < message.length) {
-    document.getElementById("text").innerHTML += message.charAt(i);
-    i++;
-    setTimeout(typeWriter, 35);
+  function typeWriter() {
+    if (i < message.length) {
+      document.getElementById("text").innerHTML += message.charAt(i);
+      i++;
+      setTimeout(typeWriter, 40);
+    }
   }
-}
 
-setTimeout(typeWriter, 1800);
+  setTimeout(typeWriter, 5000);
 
-// move no
-const noBtn = document.getElementById("no");
+  // Move NO button — fixed to stay on screen, works on mobile too
+  const noBtn = document.getElementById("no");
 
-function moveNo() {
-  const x = Math.random() * (window.innerWidth - 100);
-  const y = Math.random() * (window.innerHeight - 100);
-  noBtn.style.left = x + "px";
-  noBtn.style.top = y + "px";
-}
+  function moveNo() {
+    const x = Math.random() * (window.innerWidth  - noBtn.offsetWidth  - 20);
+    const y = Math.random() * (window.innerHeight - noBtn.offsetHeight - 20);
+    noBtn.style.left = x + "px";
+    noBtn.style.top  = y + "px";
+  }
 
-noBtn.addEventListener("mouseover", moveNo);
-noBtn.addEventListener("click", moveNo);
+  noBtn.addEventListener("mouseover", moveNo);
 
-// yes click
-document.getElementById("yes").onclick = function () {
-  document.body.innerHTML = `
-    <div class="container">
+  noBtn.addEventListener("touchstart", (e) => {
+    e.preventDefault(); // prevents tap from triggering click
+    moveNo();
+  });
+
+  noBtn.addEventListener("click", moveNo);
+
+  // Hearts generator
+  const heartInterval = setInterval(createHeart, 300);
+
+  function createHeart() {
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = "❤";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.animationDuration = (3 + Math.random() * 3) + "s";
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 6000);
+  }
+
+  // YES click
+  document.getElementById("yes").onclick = function () {
+    clearInterval(heartInterval); // stop hearts
+    document.body.innerHTML = `
       <div class="final">
-        yeah…<br><br>
-        thought so 🙂
+        I knew it 😏<br><br>
+        Get ready at 2, Enatye.<br>
+        I'm taking you out.
       </div>
-    </div>
-  `;
-};
+    `;
+  };
+</script>
 
-// hearts
-function createHeart() {
-  const heart = document.createElement("div");
-  heart.className = "heart";
-  heart.innerHTML = "❤";
-  heart.style.left = Math.random() * 100 + "vw";
-  heart.style.animationDuration = (4 + Math.random() * 4) + "s";
-  document.body.appendChild(heart);
-
-  setTimeout(() => heart.remove(), 8000);
-}
-
-setInterval(createHeart, 600);
-</script></body>
+</body>
 </html>
